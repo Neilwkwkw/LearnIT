@@ -77,7 +77,7 @@ export function AdminCourseEditor({ courseSlug }: { courseSlug: string }) {
             href={`/admin/courses/${course.slug}`}
             className="min-h-11 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800"
           >
-            Back to Course
+            Course overview
           </Link>
         }
       />

@@ -90,7 +90,7 @@ export function StudentDashboard() {
               className="min-h-11 rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700"
               onClick={() => setDataState("ready")}
             >
-              Return to ready state
+              Restore preview
             </button>
           }
         />

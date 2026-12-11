@@ -32,12 +32,12 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/90 bg-white/95 shadow-sm backdrop-blur-xl">
       <Container>
         <nav className="flex h-16 items-center justify-between" aria-label="Primary navigation">
           <a
             href="#home"
-            className="flex items-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+            className="brand-mark flex items-center rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
             onClick={() => setOpen(false)}
             aria-label="LearnIT home"
           >

@@ -26,7 +26,7 @@ export function AdminStudentProfile({ studentId }: { studentId: string }) {
         description={`${student.id} · @${student.username} · Demonstration student profile`}
         action={
           <Link href="/admin/students" className="min-h-11 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800">
-            Back to Students
+            Students
           </Link>
         }
       />

@@ -14,7 +14,7 @@ export function AuthShell({
   return (
     <main className="grid min-h-screen bg-white lg:grid-cols-[.85fr_1.15fr]">
       <aside className="hidden border-r border-[#173f2c] bg-[#173f2c] px-10 py-10 lg:flex lg:flex-col lg:justify-between">
-        <Link href="/" className="inline-flex w-fit rounded bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="LearnIT home">
+        <Link href="/" className="brand-mark inline-flex w-fit rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="LearnIT home">
           <Image src="/LearnIT.png" alt="" width={90} height={90} className="h-14 w-14" />
         </Link>
         <div className="max-w-md">
@@ -23,16 +23,16 @@ export function AuthShell({
             Build your coding foundation one lesson at a time.
           </p>
           <p className="mt-5 text-base leading-7 text-slate-300">
-            Structured Filipino/Taglish explanations, practical exercises, and a clear path for beginner programmers.
+            Clear English explanations, practical exercises, and a focused path for new programmers.
           </p>
         </div>
         <p className="text-xs text-slate-500">LearnIT prototype authentication</p>
       </aside>
 
       <section className="flex min-h-screen items-center justify-center px-5 py-8 sm:px-8 lg:px-12">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-lg backdrop-blur-xl sm:p-8">
           <div className="mb-8 lg:hidden">
-            <Link href="/" className="inline-flex rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" aria-label="LearnIT home">
+            <Link href="/" className="brand-mark inline-flex rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" aria-label="LearnIT home">
               <Image src="/LearnIT.png" alt="" width={90} height={90} className="h-14 w-14" />
             </Link>
           </div>

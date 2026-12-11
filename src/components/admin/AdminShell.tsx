@@ -49,13 +49,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white p-5 lg:block">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white/85 p-5 backdrop-blur-xl lg:block">
         <Link
           href="/admin"
           aria-label="LearnIT Admin overview"
           className="inline-flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
         >
-          <Image src="/LearnIT.png" alt="" width={48} height={48} priority />
+          <span className="brand-mark rounded-xl p-1">
+            <Image src="/LearnIT.png" alt="" width={40} height={40} priority />
+          </span>
           <div>
             <p className="font-bold text-slate-950">LearnIT</p>
             <p className="text-xs font-semibold text-green-700">Admin Demo</p>
@@ -105,7 +107,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         >
           <aside
             id="mobile-admin-navigation"
-            className="relative h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white p-5 shadow-xl"
+            className="relative h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white/95 p-5 shadow-xl backdrop-blur-xl"
           >
             <div className="flex items-center justify-between">
               <Link
@@ -113,7 +115,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 aria-label="LearnIT Admin overview"
                 className="inline-flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700"
               >
-                <Image src="/LearnIT.png" alt="" width={48} height={48} />
+                <span className="brand-mark rounded-xl p-1">
+                  <Image src="/LearnIT.png" alt="" width={40} height={40} />
+                </span>
                 <div>
                   <p className="font-bold text-slate-950">LearnIT</p>
                   <p className="text-xs font-semibold text-green-700">
@@ -146,7 +150,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-5 shadow-sm backdrop-blur-xl sm:px-6 lg:px-8">
           <button
             ref={openButtonRef}
             type="button"

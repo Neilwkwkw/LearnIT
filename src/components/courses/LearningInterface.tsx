@@ -198,7 +198,7 @@ export function LearningInterface({
             href={`/courses/${course.slug}`}
             className="mt-5 inline-flex min-h-11 items-center justify-center rounded-md border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
           >
-            Return to Course
+            Course overview
           </Link>
         </article>
 

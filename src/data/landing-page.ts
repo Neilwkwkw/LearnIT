@@ -24,7 +24,7 @@ export const benefits: Benefit[] = [
   {
     title: "Beginner-Friendly Explanations",
     description:
-      "Understand code through Filipino/Taglish explanations and familiar examples.",
+      "Understand code through clear English explanations and practical examples.",
   },
 ];
 
@@ -71,7 +71,7 @@ export const faqs: FAQItem[] = [
   {
     question: "What is LearnIT?",
     answer:
-      "LearnIT is a proposed online coding education platform for beginners. It combines structured lessons, practical exercises, and Filipino/Taglish explanations.",
+      "LearnIT is an online coding education platform for beginners. It combines structured lessons, practical exercises, and clear English explanations.",
   },
   {
     question: "Is LearnIT suitable for complete beginners?",

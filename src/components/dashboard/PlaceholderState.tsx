@@ -12,7 +12,7 @@ export function PlaceholderState({ title }: { title: string }) {
         href="/dashboard"
         className="mt-7 inline-flex min-h-11 items-center justify-center rounded-md bg-blue-700 px-5 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
       >
-        Return to Dashboard
+        Dashboard
       </Link>
     </div>
   );

@@ -20,7 +20,7 @@ export function ExerciseDetail({ exercise }: { exercise: ExerciseRecord }) {
   return (
     <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8">
       <Link href="/exercises" className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold text-green-800 hover:text-green-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700">
-        Back to Exercises
+        Exercises
       </Link>
 
       <header className="mt-5">

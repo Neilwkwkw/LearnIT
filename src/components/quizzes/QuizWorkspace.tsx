@@ -75,7 +75,7 @@ export function QuizWorkspace({ quiz }: { quiz: QuizRecord }) {
   if (quiz.availability !== "available" || quiz.questions.length === 0) {
     return (
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-6 lg:px-8">
-        <Link href="/quizzes" className="text-sm font-semibold text-green-800">Back to Quizzes</Link>
+        <Link href="/quizzes" className="text-sm font-semibold text-green-800">Quizzes</Link>
         <section className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-6">
           <h1 className="text-2xl font-bold text-slate-950">{quiz.title}</h1>
           <p className="mt-2 text-sm text-slate-600">
@@ -104,7 +104,7 @@ export function QuizWorkspace({ quiz }: { quiz: QuizRecord }) {
   if (stage === "instructions") {
     return (
       <div className="mx-auto max-w-4xl px-5 py-8 sm:px-6 lg:px-8">
-        <Link href="/quizzes" className="inline-flex min-h-11 items-center text-sm font-semibold text-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Back to Quizzes</Link>
+        <Link href="/quizzes" className="inline-flex min-h-11 items-center text-sm font-semibold text-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Quizzes</Link>
         <article className="mt-5 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
           <p className="text-sm font-bold text-green-700">Prototype quiz</p>
           <h1 className="mt-3 text-3xl font-bold text-slate-950">{quiz.title}</h1>
@@ -165,7 +165,7 @@ export function QuizWorkspace({ quiz }: { quiz: QuizRecord }) {
           >
             Submit Quiz
           </button>
-          <button type="button" onClick={() => setStage("question")} className="min-h-11 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Return to Questions</button>
+          <button type="button" onClick={() => setStage("question")} className="min-h-11 rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700">Edit answers</button>
         </div>
 
         {confirmOpen ? (

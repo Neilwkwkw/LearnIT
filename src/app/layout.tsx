@@ -15,14 +15,14 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "LearnIT | Learn to Code",
   description:
-    "LearnIT is a Filipino-friendly coding education platform with structured lessons and practical programming exercises.",
+    "LearnIT helps beginner programmers build skills through structured lessons and practical exercises.",
   icons: {
     icon: "/LearnIT.png",
   },
   openGraph: {
     title: "LearnIT | Learn to Code",
     description:
-      "Structured coding lessons and practical exercises for Filipino beginners.",
+      "Structured coding lessons and practical exercises for beginner programmers.",
     type: "website",
   },
 };

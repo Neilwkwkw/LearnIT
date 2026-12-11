@@ -9,7 +9,7 @@ export function Footer() {
           <div className="lg:col-span-2">
             <a
               href="#home"
-              className="inline-flex rounded bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="brand-mark rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
               aria-label="LearnIT home"
             >
               <Image
@@ -21,9 +21,8 @@ export function Footer() {
               />
             </a>
             <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">
-              A proposed Filipino-friendly coding education platform that helps
-              beginners learn programming through clear lessons and practical
-              application.
+              A learning platform that helps beginners build programming skills
+              through structured lessons and practical exercises.
             </p>
           </div>
 
@@ -57,20 +56,20 @@ export function Footer() {
             <h2 className="text-sm font-semibold text-white">Information</h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
-                <span>Contact — placeholder</span>
+                <span>Contact details coming soon</span>
               </li>
               <li>
-                <span>Privacy Policy — placeholder</span>
+                <span>Privacy policy coming soon</span>
               </li>
               <li>
-                <span>Terms of Service — placeholder</span>
+                <span>Terms of service coming soon</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-500">
-          © 2026 LearnIT. Prototype landing page.
+          © 2026 LearnIT. Learning platform preview.
         </div>
       </Container>
     </footer>

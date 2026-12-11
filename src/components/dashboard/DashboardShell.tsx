@@ -66,8 +66,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white p-5 lg:block">
-        <Link href="/" className="inline-flex rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" aria-label="LearnIT home">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-slate-200 bg-white/85 p-5 backdrop-blur-xl lg:block">
+        <Link href="/" className="brand-mark inline-flex rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" aria-label="LearnIT home">
           <Image src="/LearnIT.png" alt="" width={90} height={90} priority className="h-12 w-12" />
         </Link>
         {links}
@@ -81,9 +81,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             aria-label="Close navigation drawer"
             onClick={() => setOpen(false)}
           />
-          <aside id="mobile-dashboard-navigation" className="relative h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white p-5 shadow-xl">
+          <aside id="mobile-dashboard-navigation" className="relative h-full w-[280px] max-w-[85vw] overflow-y-auto border-r border-slate-200 bg-white/95 p-5 shadow-xl backdrop-blur-xl">
             <div className="flex items-center justify-between">
-              <Link href="/" className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" aria-label="LearnIT home">
+              <Link href="/" className="brand-mark rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700" aria-label="LearnIT home">
                 <Image src="/LearnIT.png" alt="" width={90} height={90} className="h-12 w-12" />
               </Link>
               <button
@@ -103,7 +103,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       ) : null}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-5 shadow-sm backdrop-blur-xl sm:px-6 lg:px-8">
           <button
             type="button"
             className="grid size-11 place-items-center rounded-md border border-slate-300 text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 lg:hidden"

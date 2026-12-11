@@ -144,7 +144,7 @@ export function RegisterForm() {
           </Link>
         </p>
         <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-slate-700 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">
-          Return to Landing Page
+          Home
         </Link>
       </div>
     </form>

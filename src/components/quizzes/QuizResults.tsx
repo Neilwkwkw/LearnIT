@@ -27,7 +27,7 @@ export function QuizResults({
   return (
     <div className="mx-auto max-w-5xl px-5 py-8 sm:px-6 lg:px-8">
       <Link href="/quizzes" className="inline-flex min-h-11 items-center text-sm font-semibold text-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700">
-        Back to Quizzes
+        Quizzes
       </Link>
 
       <header className="mt-5 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">

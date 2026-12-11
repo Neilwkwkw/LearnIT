@@ -181,7 +181,7 @@ export function AdminLessonEditor({ lessonSlug }: { lessonSlug: string }) {
             href="/admin/lessons"
             className="min-h-11 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800"
           >
-            Back to Lessons
+            Lessons
           </Link>
         }
       />
