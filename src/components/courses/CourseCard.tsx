@@ -1,11 +1,10 @@
-import Link from "next/link";
 import type { CourseCatalogRecord } from "@/types";
 
 const availabilityLabels = {
-  trial: "Trial Access",
-  paid: "Paid Access",
+  trial: "Trial Listing",
+  paid: "Paid Listing",
   "coming-soon": "Coming Soon",
-  locked: "Access Restricted",
+  locked: "Locked Listing",
 } as const;
 
 const availabilityStyles = {
@@ -66,18 +65,20 @@ export function CourseCard({ course }: { course: CourseCatalogRecord }) {
             title={
               course.availability === "coming-soon"
                 ? "This course is not available yet"
-                : "Prototype access restriction"
+                : "This catalog entry is marked as locked"
             }
           >
-            {course.availability === "coming-soon" ? "Coming Soon" : "Access Restricted"}
+            {course.availability === "coming-soon" ? "Coming Soon" : "Locked Listing"}
           </button>
         ) : (
-          <Link
-            href={`/courses/${course.slug}`}
-            className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-md border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+          <button
+            type="button"
+            disabled
+            title="Course detail and lesson content are not connected to the database yet"
+            className="mt-5 min-h-11 w-full rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-500"
           >
-            View Course
-          </Link>
+            Course Details Coming Soon
+          </button>
         )}
       </div>
     </article>

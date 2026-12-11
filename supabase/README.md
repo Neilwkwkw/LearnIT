@@ -1,21 +1,29 @@
 # LearnIT Supabase SQL migrations
 
-These SQL files establish the PostgreSQL data foundation for the existing
-LearnIT Next.js prototype. They do not connect to Supabase, provision a project,
-configure credentials, or implement Next.js client/server integration.
+These SQL files establish the PostgreSQL data foundation for the LearnIT
+Next.js application. The application currently reads only the published course
+catalog from Supabase; other features remain mock-backed or unavailable.
+Database migrations do not configure application credentials or deploy the
+application.
 
 ## Important status
 
-- The current application is mock-backed. Running these migrations does not
-  connect the existing UI to the database.
+- The public course catalog is queried server-side when its public Supabase
+  environment variables are configured. No other database-backed feature is
+  enabled by the current application integration.
 - The schema is designed for an empty development Supabase project.
-- No migration has been executed or tested against a Supabase instance.
+- The project owner reported that migrations `001`–`007` executed
+  successfully. This integration does not connect to or verify that project.
 - Do not run this sequence against production data.
 - D1-D18 remain unresolved. Decision-dependent operations are not enabled.
 - The application must keep the Supabase service-role key server-side only.
 - Direct browser writes are denied. No admin role membership or admin RLS
   policy exists yet.
 - No data from the TypeScript mocks is seeded by these migrations.
+
+See [`VERCEL_ENVIRONMENT.md`](./VERCEL_ENVIRONMENT.md) for the required public
+environment variable names and Vercel setup instructions. `.env.example`
+contains placeholders only.
 
 ## Prerequisites
 

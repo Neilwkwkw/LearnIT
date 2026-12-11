@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { courseCatalogMock } from "@/data/course-catalog-mock";
+import { useRouter } from "next/navigation";
 import type {
   CourseCatalogRecord,
   CourseCategory,
@@ -9,7 +9,7 @@ import type {
 } from "@/types";
 import { CourseCard } from "@/components/courses/CourseCard";
 
-type CatalogState = "ready" | "loading" | "empty" | "error";
+type CatalogError = "missing-config" | "invalid-config" | "query-failed";
 
 const categoryLabels: Record<CourseCategory, string> = {
   "web-development": "Web Development",
@@ -18,48 +18,24 @@ const categoryLabels: Record<CourseCategory, string> = {
   "development-tools": "Development Tools",
 };
 
-export function CourseCatalog() {
+export function CourseCatalog({
+  courses,
+  error,
+}: {
+  courses: CourseCatalogRecord[];
+  error: CatalogError | null;
+}) {
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | CourseCategory>("all");
   const [difficulty, setDifficulty] = useState<"all" | CourseDifficulty>("all");
   const [availability, setAvailability] =
-    useState<"all" | "available" | "locked" | "coming-soon">("all");
+    useState<"all" | "trial-paid" | "locked" | "coming-soon">("all");
   const [sort, setSort] = useState<"recommended" | "name" | "newest">("recommended");
-  const [catalogState, setCatalogState] = useState<CatalogState>("ready");
-  const showPrototypeControls = process.env.NODE_ENV !== "production";
-
-  const stateSelector = (
-    <div className="mb-5 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3">
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-        Development mock UI states
-      </p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {(["ready", "loading", "empty", "error"] as CatalogState[]).map((state) => (
-          <button
-            key={state}
-            type="button"
-            aria-pressed={catalogState === state}
-            onClick={() => setCatalogState(state)}
-            className={`min-h-10 rounded-md border px-3 py-2 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 ${
-              catalogState === state
-                ? "border-blue-700 bg-blue-700 text-white"
-                : "border-slate-300 bg-white text-slate-700"
-            }`}
-          >
-            {state === "ready"
-              ? "Ready"
-              : state.charAt(0).toUpperCase() + state.slice(1)}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
 
   const filteredCourses = useMemo(() => {
-    if (catalogState === "empty") return [];
-
     const normalizedQuery = query.trim().toLowerCase();
-    const result: CourseCatalogRecord[] = [...courseCatalogMock].filter((course) => {
+    const result = courses.filter((course) => {
       const searchable = [
         course.title,
         course.language,
@@ -73,7 +49,7 @@ export function CourseCatalog() {
         (category === "all" || course.category === category) &&
         (difficulty === "all" || course.difficulty === difficulty) &&
         (availability === "all" ||
-          (availability === "available" &&
+          (availability === "trial-paid" &&
             (course.availability === "trial" || course.availability === "paid")) ||
           (availability === "locked" && course.availability === "locked") ||
           (availability === "coming-soon" &&
@@ -96,7 +72,7 @@ export function CourseCatalog() {
     }
 
     return result;
-  }, [availability, catalogState, category, difficulty, query, sort]);
+  }, [availability, category, courses, difficulty, query, sort]);
 
   const resetFilters = () => {
     setQuery("");
@@ -106,46 +82,29 @@ export function CourseCatalog() {
     setSort("recommended");
   };
 
-  if (catalogState === "loading") {
+  if (error) {
+    const configurationError =
+      error === "missing-config" || error === "invalid-config";
     return (
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
-        {showPrototypeControls ? stateSelector : null}
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3" aria-label="Loading courses">
-          {[1, 2, 3].map((item) => (
-            <div
-              key={item}
-              className="min-h-[390px] animate-pulse rounded-lg border border-slate-200 bg-white"
-              role="status"
-            >
-              <div className="h-32 bg-slate-200" />
-              <div className="p-5">
-                <div className="h-5 w-28 rounded bg-slate-200" />
-                <div className="mt-5 h-6 w-48 rounded bg-slate-200" />
-                <div className="mt-4 h-16 rounded bg-slate-100" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (catalogState === "error") {
-    return (
-      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
-        {showPrototypeControls ? stateSelector : null}
         <div className="rounded-lg border border-red-200 bg-red-50 p-6" role="alert">
           <h1 className="text-xl font-bold text-red-950">Unable to load courses</h1>
           <p className="mt-2 text-sm leading-6 text-red-800">
-            This is a frontend prototype error state. No network request was made.
+            {error === "missing-config"
+              ? "The catalog is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to the environment, then redeploy."
+              : error === "invalid-config"
+                ? "The Supabase URL or publishable key is invalid. Check the Vercel environment variables and redeploy."
+                : "The published course catalog could not be loaded. Please try again."}
           </p>
-          <button
-            type="button"
-            onClick={() => setCatalogState("ready")}
-            className="mt-5 min-h-11 rounded-md border border-red-300 bg-white px-4 py-3 text-sm font-semibold text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700"
-          >
-            Retry
-          </button>
+          {!configurationError ? (
+            <button
+              type="button"
+              onClick={() => router.refresh()}
+              className="mt-5 min-h-11 rounded-md border border-red-300 bg-white px-4 py-3 text-sm font-semibold text-red-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700"
+            >
+              Retry
+            </button>
+          ) : null}
         </div>
       </div>
     );
@@ -153,7 +112,6 @@ export function CourseCatalog() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
-      {showPrototypeControls ? stateSelector : null}
       <header>
         <p className="text-sm font-bold uppercase tracking-[0.16em] text-blue-700">
           Course Catalog
@@ -162,7 +120,7 @@ export function CourseCatalog() {
           Explore Courses
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-          Discover programming courses and build your skills, one lesson at a time.
+          Explore published programming course listings and catalog details.
         </p>
       </header>
 
@@ -221,7 +179,7 @@ export function CourseCatalog() {
           </div>
           <div>
             <label htmlFor="course-availability" className="block text-sm font-semibold text-slate-900">
-              Availability
+              Catalog listing status
             </label>
             <select
               id="course-availability"
@@ -230,16 +188,16 @@ export function CourseCatalog() {
                 setAvailability(
                   event.target.value as
                     | "all"
-                    | "available"
+                    | "trial-paid"
                     | "locked"
                     | "coming-soon",
                 )
               }
               className="mt-2 min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 focus:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-100"
             >
-              <option value="all">All Availability</option>
-              <option value="available">Available</option>
-              <option value="locked">Locked</option>
+              <option value="all">All Catalog Labels</option>
+              <option value="trial-paid">Trial or Paid Listing</option>
+              <option value="locked">Locked Listing</option>
               <option value="coming-soon">Coming Soon</option>
             </select>
           </div>
@@ -278,19 +236,12 @@ export function CourseCatalog() {
         </div>
       </section>
 
-      {catalogState === "empty" ? (
+      {courses.length === 0 ? (
         <div className="mt-7 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
-          <h2 className="text-xl font-bold text-slate-950">No courses available yet</h2>
+          <h2 className="text-xl font-bold text-slate-950">No published courses yet</h2>
           <p className="mt-2 text-sm text-slate-600">
-            Prototype course data is currently empty.
+            There are no published courses in the LearnIT catalog yet.
           </p>
-          <button
-            type="button"
-            onClick={() => setCatalogState("ready")}
-            className="mt-5 min-h-11 rounded-md bg-blue-700 px-4 py-3 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
-          >
-            Return to course catalog
-          </button>
         </div>
       ) : filteredCourses.length === 0 ? (
         <div className="mt-7 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">

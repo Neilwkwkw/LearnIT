@@ -3,8 +3,9 @@ import { courseLearningMock } from "@/data/course-learning-mock";
 import { exerciseMock } from "@/data/exercise-mock";
 import { quizMock } from "@/data/quiz-mock";
 import { flattenCourseLessons } from "@/lib/course-learning";
+import { refreshSupabaseSession } from "@/lib/supabase/proxy";
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const segments = pathname.split("/").filter(Boolean);
 
@@ -40,7 +41,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (segments.length === 1) {
-    return NextResponse.next();
+    return refreshSupabaseSession(request);
   }
 
   const courseSlug = segments[1];
@@ -51,7 +52,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (segments.length === 2) {
-    return NextResponse.next();
+    return refreshSupabaseSession(request);
   }
 
   if (
@@ -63,7 +64,7 @@ export function proxy(request: NextRequest) {
       ({ lesson }) => lesson.slug === lessonSlug,
     );
     if (lessonExists) {
-      return NextResponse.next();
+      return refreshSupabaseSession(request);
     }
   }
 
