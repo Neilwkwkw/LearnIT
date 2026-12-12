@@ -23,7 +23,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl rounded-3xl border border-slate-200 bg-slate-50 p-3 shadow-[0_24px_60px_-38px_rgba(23,107,69,.42)]">
+          <div className="relative mx-auto w-full max-w-xl rounded-3xl border border-slate-200 bg-slate-50 p-3 shadow-md">
             <HeroIllustration />
           </div>
         </div>

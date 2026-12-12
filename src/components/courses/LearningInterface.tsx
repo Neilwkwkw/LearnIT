@@ -86,7 +86,7 @@ export function LearningInterface({
       </details>
 
       <div className="grid xl:grid-cols-[250px_minmax(0,760px)_180px] xl:justify-center">
-        <aside className="hidden border-r border-slate-200 bg-[#fbfcfa] px-3 py-6 xl:block">
+        <aside className="hidden border-r border-slate-200 bg-slate-50 px-3 py-6 xl:block">
           <Link
             href={`/courses/${course.slug}`}
             className="block px-3 text-xs font-bold uppercase tracking-wider text-blue-700 hover:text-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"

@@ -123,7 +123,7 @@ export function CourseOverview({ course }: { course: CourseLearningRecord }) {
           </section>
         </div>
 
-        <aside className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_-26px_rgba(23,63,44,.38)] lg:sticky lg:top-24">
+        <aside className="h-fit rounded-xl border border-slate-200 bg-white p-5 shadow-md lg:sticky lg:top-24">
           <p className="text-sm text-slate-500">Course details</p>
           <dl className="mt-4 space-y-4 text-sm">
             <div>

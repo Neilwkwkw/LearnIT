@@ -141,7 +141,7 @@ export function PlaygroundWorkspace() {
               {language}
             </span>
           </div>
-          <div className="grid min-h-[360px] grid-cols-[48px_minmax(0,1fr)] overflow-hidden rounded-b-xl border border-slate-300 bg-[#10261a]">
+          <div className="grid min-h-[360px] grid-cols-[48px_minmax(0,1fr)] overflow-hidden rounded-b-xl border border-slate-300 bg-slate-800">
             <pre
               aria-hidden="true"
               className="select-none overflow-hidden border-r border-white/10 px-2 py-4 text-right font-mono text-sm leading-6 text-green-100/50"

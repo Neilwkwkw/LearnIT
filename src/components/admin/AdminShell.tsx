@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AdminNavigation } from "@/components/admin/AdminNavigation";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export function AdminShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -176,9 +177,12 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <p className="hidden text-sm font-semibold text-slate-700 lg:block">
             Administration Workspace
           </p>
-          <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-800">
-            Owner / Admin Demo
-          </span>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <span className="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-800">
+              Owner / Admin Demo
+            </span>
+          </div>
         </header>
         <main>{children}</main>
       </div>

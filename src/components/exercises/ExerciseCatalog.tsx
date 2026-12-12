@@ -136,7 +136,7 @@ export function ExerciseCatalog() {
       ) : (
         <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((exercise) => (
-            <article key={exercise.id} className="flex min-h-72 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_-26px_rgba(23,63,44,.35)]">
+            <article key={exercise.id} className="flex min-h-72 flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-600">{exercise.difficulty}</span>
                 <span className={`rounded-full px-3 py-1 text-xs font-bold ${exercise.availability === "available" ? "bg-green-50 text-green-800" : "bg-slate-100 text-slate-700"}`}>

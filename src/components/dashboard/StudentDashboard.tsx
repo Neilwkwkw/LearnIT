@@ -114,7 +114,7 @@ export function StudentDashboard() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
       {stateSelector}
-      <section className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-6 shadow-[0_10px_30px_-28px_rgba(23,63,44,.42)] sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-5 rounded-xl border border-slate-200 bg-white p-6 shadow-md sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-blue-700">{today}</p>
           <p className="mt-1 text-xs text-slate-500">{mockDashboardDateLabel}</p>
@@ -135,7 +135,7 @@ export function StudentDashboard() {
         <h2 className="sr-only">Learning overview</h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {learningStats.map((stat) => (
-            <article key={stat.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_8px_24px_-24px_rgba(23,63,44,.38)] sm:p-5">
+            <article key={stat.label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{stat.label}</p>
               <p className="mt-2 text-2xl font-bold text-slate-950">{stat.value}</p>
             </article>

@@ -13,12 +13,12 @@ export function AuthShell({
 }) {
   return (
     <main className="grid min-h-screen bg-white lg:grid-cols-[.85fr_1.15fr]">
-      <aside className="hidden border-r border-[#173f2c] bg-[#173f2c] px-10 py-10 lg:flex lg:flex-col lg:justify-between">
+      <aside className="auth-aside hidden border-r px-10 py-10 lg:flex lg:flex-col lg:justify-between">
         <Link href="/" className="brand-mark inline-flex w-fit rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400" aria-label="LearnIT home">
           <Image src="/LearnIT.png" alt="" width={90} height={90} className="h-14 w-14" />
         </Link>
         <div className="max-w-md">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#a8cdb7]">Learn programming clearly</p>
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-slate-300">Learn programming clearly</p>
           <p className="mt-4 text-4xl font-bold leading-tight text-white">
             Build your coding foundation one lesson at a time.
           </p>

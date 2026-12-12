@@ -19,8 +19,8 @@ export function CourseCard({ course }: { course: CourseCatalogRecord }) {
     course.availability === "coming-soon" || course.availability === "locked";
 
   return (
-    <article className="flex min-h-[390px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_10px_30px_-24px_rgba(23,63,44,.35)] transition-shadow hover:shadow-[0_16px_36px_-24px_rgba(23,63,44,.45)]">
-      <div className="flex h-32 items-end justify-between bg-[#173f2c] p-5">
+    <article className="flex min-h-[390px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+      <div className="flex h-32 items-end justify-between bg-slate-800 p-5">
         <span className="text-3xl font-bold text-white" aria-hidden="true">
           {course.language.slice(0, 2).toUpperCase()}
         </span>

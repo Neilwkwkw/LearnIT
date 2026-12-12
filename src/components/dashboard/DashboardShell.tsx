@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const navigation = [
   { label: "Dashboard", href: "/dashboard" },
@@ -117,7 +118,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </svg>
           </button>
           <p className="hidden text-sm font-semibold text-slate-700 lg:block">Student Learning Workspace</p>
-          <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">Prototype</span>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-800">Prototype</span>
+          </div>
         </header>
         <main>{children}</main>
       </div>
